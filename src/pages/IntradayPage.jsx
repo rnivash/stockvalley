@@ -1,20 +1,24 @@
 import { useMemo } from 'react';
 import { currency, getDateKey, toAction, toNumber } from '../utils';
 
-export function IntradayPage({ stockEntries }) {
+export function IntradayPage({ stockEntries, manualMappings = [] }) {
   const todaysBuyEntries = useMemo(() => {
     const today = getDateKey(new Date());
+    const mappedBuyIds = new Set(
+      (manualMappings || []).map((mapping) => mapping.buyId)
+    );
 
     return (stockEntries || []).reduce((entries, stockEntry) => {
       if (
         getDateKey(stockEntry.date) === today &&
-        toAction(stockEntry.action) === 'buy'
+        toAction(stockEntry.action) === 'buy' &&
+        !mappedBuyIds.has(stockEntry.id)
       ) {
         entries.push(stockEntry);
       }
       return entries;
     }, []);
-  }, [stockEntries]);
+  }, [stockEntries, manualMappings]);
 
   const profitTargets = [500, 1000, 1500, 2000, 2500];
 

@@ -749,6 +749,7 @@ export default function App() {
             pnlByDate={pnlByDate}
             stockEntriesMap={stockEntriesMap}
             stockEntries={stockEntries}
+            manualMappings={manualMappings}
           />
         } />
 
