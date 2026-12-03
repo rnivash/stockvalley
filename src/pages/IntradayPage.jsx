@@ -19,45 +19,77 @@ export function IntradayPage({ stockEntries }) {
   const profitTargets = [500, 1000, 1500, 2000, 2500];
 
   return (
-    <section className="panel">
-      <h2>Intraday</h2>
+    <section className="panel intraday-page">
+      <div className="intraday-header">
+        <div>
+          <span className="intraday-eyebrow">Today’s trades</span>
+          <h2>Intraday</h2>
+        </div>
+        {todaysBuyEntries.length > 0 && (
+          <span className="intraday-count">
+            {todaysBuyEntries.length}{' '}
+            {todaysBuyEntries.length === 1 ? 'buy' : 'buys'}
+          </span>
+        )}
+      </div>
+
       {todaysBuyEntries.length === 0 ? (
-        <p className="empty">No buy transactions for today.</p>
+        <div className="intraday-empty">
+          <span aria-hidden="true">—</span>
+          <p>No buy transactions for today.</p>
+        </div>
       ) : (
-        <ul className="allocation-legend">
+        <div className="intraday-list">
           {todaysBuyEntries.map((entry) => {
             const quantity = toNumber(entry.quantity);
             const buyPrice = toNumber(entry.price);
+            const investment = buyPrice * quantity;
 
             return (
-              <li key={entry.id}>
-                <div className="active-stock-symbol">
-                  <strong>{entry.symbol}</strong>
+              <article className="intraday-card" key={entry.id}>
+                <div className="intraday-trade-head">
+                  <div>
+                    <span className="intraday-symbol-label">Stock</span>
+                    <h3>{entry.symbol}</h3>
+                  </div>
+                  <span className="intraday-action">Buy</span>
                 </div>
-                <div className="active-stock-details">
-                  <span>Buy: {currency(buyPrice)}</span>
-                  <span>Quantity: {quantity}</span>
-                  <span>Investment: {currency(buyPrice * quantity)}</span>
-                </div>
-                <div className="metric-badges">
-                  {profitTargets.map((target) => {
-                    const sellPrice =
-                      quantity > 0 ? buyPrice + target / quantity : 0;
 
-                    return (
-                      <span
-                        key={target}
-                        className="metric-badge net-profit-good"
-                      >
-                        {currency(target)} profit → {currency(sellPrice)}
-                      </span>
-                    );
-                  })}
+                <dl className="intraday-summary">
+                  <div>
+                    <dt>Buy price</dt>
+                    <dd>{currency(buyPrice)}</dd>
+                  </div>
+                  <div>
+                    <dt>Quantity</dt>
+                    <dd>{quantity}</dd>
+                  </div>
+                  <div>
+                    <dt>Investment</dt>
+                    <dd>{currency(investment)}</dd>
+                  </div>
+                </dl>
+
+                <div className="intraday-targets">
+                  <span className="intraday-targets-label">Sell targets</span>
+                  <div className="intraday-target-grid">
+                    {profitTargets.map((target) => {
+                      const sellPrice =
+                        quantity > 0 ? buyPrice + target / quantity : 0;
+
+                      return (
+                        <div className="intraday-target" key={target}>
+                          <span>{currency(target)} profit</span>
+                          <strong>{currency(sellPrice)}</strong>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
-              </li>
+              </article>
             );
           })}
-        </ul>
+        </div>
       )}
     </section>
   );

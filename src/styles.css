@@ -1425,6 +1425,174 @@ textarea {
   display: none;
 }
 
+/* Intraday page */
+.intraday-page {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+}
+
+.intraday-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.intraday-header h2 {
+  margin-top: 0.1rem;
+}
+
+.intraday-eyebrow,
+.intraday-symbol-label,
+.intraday-targets-label {
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.intraday-count,
+.intraday-action {
+  border-radius: 9999px;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.intraday-count {
+  padding: 0.38rem 0.7rem;
+}
+
+.intraday-action {
+  align-self: flex-start;
+  padding: 0.35rem 0.65rem;
+}
+
+.intraday-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.intraday-card {
+  overflow: hidden;
+  border: 1px solid #dbe3ec;
+  border-radius: 0.85rem;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.intraday-trade-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0.9rem 0.65rem;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.intraday-trade-head h3 {
+  margin-top: 0.12rem;
+  font-size: 1.12rem;
+}
+
+.intraday-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  background: #f8fafc;
+}
+
+.intraday-summary div {
+  min-width: 0;
+  padding: 0 0.65rem;
+  border-right: 1px solid #e2e8f0;
+}
+
+.intraday-summary div:first-child {
+  padding-left: 0;
+}
+
+.intraday-summary div:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.intraday-summary dt {
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.intraday-summary dd {
+  margin: 0.18rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 850;
+  overflow-wrap: anywhere;
+}
+
+.intraday-targets {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.75rem 0.9rem 0.9rem;
+}
+
+.intraday-target-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.intraday-target {
+  display: grid;
+  gap: 0.28rem;
+  min-width: 0;
+  padding: 0.55rem;
+  border: 1px solid #bbf7d0;
+  border-radius: 0.65rem;
+  background: #f0fdf4;
+  text-align: center;
+}
+
+.intraday-target span {
+  color: #166534;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.intraday-target strong {
+  color: #14532d;
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+.intraday-empty {
+  display: grid;
+  place-items: center;
+  gap: 0.45rem;
+  min-height: 9rem;
+  border: 1px dashed #cbd5e1;
+  border-radius: 0.85rem;
+  color: #64748b;
+  background: #f8fafc;
+  text-align: center;
+}
+
+.intraday-empty span {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: #94a3b8;
+  font-weight: 900;
+}
+
 @media (max-width: 739px) {
   .app-shell {
     padding-bottom: 0;
@@ -1449,6 +1617,32 @@ textarea {
 
   .nav-wrap-inline .nav-hint {
     display: none;
+  }
+
+  .intraday-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .intraday-summary div {
+    padding: 0.35rem 0.55rem;
+  }
+
+  .intraday-summary div:nth-child(2) {
+    border-right: 0;
+  }
+
+  .intraday-summary div:last-child {
+    grid-column: 1 / -1;
+    padding: 0.55rem 0.55rem 0;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .intraday-target-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .intraday-target:last-child {
+    grid-column: 1 / -1;
   }
 }
 
