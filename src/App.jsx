@@ -16,6 +16,7 @@ import { DataYamlPage } from './pages/DataYamlPage';
 import { SymbolMapPage } from './pages/SymbolMapPage';
 import { SimpleStockPage } from './pages/SimpleStockPage';
 import { DividendPage } from './pages/DividendPage';
+import { IntradayPage } from './pages/IntradayPage';
 
 const DATA_KEYS = [
   CASH_KEY,
@@ -743,6 +744,13 @@ export default function App() {
           <DailyPLPage currency={currency} formatDate={formatDate} pnlByDate={pnlByDate} />
         }
         />
+        <Route path="/intraday" element={
+          <IntradayPage
+            pnlByDate={pnlByDate}
+            stockEntriesMap={stockEntriesMap}
+            stockEntries={stockEntries}
+          />
+        } />
 
         <Route path="/data-yaml" element={
           <DataYamlPage yamlText={yamlText} setYamlText={setYamlText} yamlStatus={yamlStatus}

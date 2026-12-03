@@ -273,5 +273,8 @@ export function TodayBooked({ pnlByDate, currency: currencyFormatter, }) {
     <button className="btn-nav" onClick={() => history("/symbol-map/all")} >
       Map
     </button>
+    <button className="btn-nav" onClick={() => history("/intraday")} >
+      Intraday
+    </button>
   </>);
 }
