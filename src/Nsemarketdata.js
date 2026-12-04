@@ -1,4 +1,4 @@
-const NSE_QUOTE_API = 'https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi';
+const NSE_QUOTE_API = 'https://www.nseindia.in/api/NextApi/apiClient/GetQuoteApi';
 
 export const getLastPrice = async (symbol) => {
   const normalizedSymbol = String(symbol || '').trim().toUpperCase();

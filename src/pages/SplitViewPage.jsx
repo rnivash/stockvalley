@@ -2,7 +2,10 @@ import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { SymbolSelector } from '../components/SymbolSelector';
 import { getActiveSymbol } from '../sessionservice';
+import { getLastPrice } from '../Nsemarketdata';
 import { toAction } from '../utils';
+
+
 
 export function SplitViewPage({
   symbolSuggestions,
@@ -27,6 +30,30 @@ export function SplitViewPage({
   const [sellPrice, setSellPrice] = useState('');
   const [sellDate, setSellDate] = useState('');
   const [sellError, setSellError] = useState('');
+  const [currentPrice, setCurrentPrice] = useState(null);
+  const [isLoadingPrice, setIsLoadingPrice] = useState(false);
+  const [priceError, setPriceError] = useState('');
+
+  const selectSymbol = (symbol) => {
+    setSymbolFilter(symbol);
+    setCurrentPrice(null);
+    setPriceError('');
+  };
+
+  const loadLivePrice = async () => {
+    setIsLoadingPrice(true);
+    setPriceError('');
+
+    try {
+      const lastPrice = await getLastPrice(symbolFilter);
+      setCurrentPrice(lastPrice);
+    } catch (error) {
+      setCurrentPrice(null);
+      setPriceError(error instanceof Error ? error.message : 'Could not load live price');
+    } finally {
+      setIsLoadingPrice(false);
+    }
+  };
 
   const openSellForm = (event, buy) => {
     event.stopPropagation();
@@ -96,7 +123,7 @@ export function SplitViewPage({
       <SymbolSelector
         symbolSuggestions={symbolSuggestions}
         selectedSymbol={symbolFilter}
-        onSymbolSelect={setSymbolFilter}
+        onSymbolSelect={selectSymbol}
         onCollapse={() => setIsSelectorExpanded(false)}
         onExpand={() => setIsSelectorExpanded(true)}
       />
@@ -108,6 +135,18 @@ export function SplitViewPage({
               <strong> {currencyFormatter(avgPrice)}</strong>,
               Total quantity:<strong>{sumOfQty}</strong>
             </div>
+            <button
+              type="button"
+              className="btn-nav"
+              onClick={loadLivePrice}
+              disabled={isLoadingPrice}
+            >
+              {isLoadingPrice ? 'Loading...' : 'Live'}
+            </button>
+            {currentPrice !== null && (
+              <strong> Current price: {currencyFormatter(currentPrice)}</strong>
+            )}
+            {priceError && <span role="alert"> {priceError}</span>}
 
             <div className="target-box-2">
               Target 1000 : {currencyFormatter((overallAmount + 1000) / sumOfQty)} <br />
