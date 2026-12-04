@@ -120,7 +120,11 @@ export function SplitViewPage({
               Target {++hike}% {currencyFormatter((overallAmount * hike) / 100)}: {currencyFormatter((overallAmount + ((overallAmount * hike) / 100)) / sumOfQty)} <br />
               Target {++hike}% {currencyFormatter((overallAmount * hike) / 100)}: {currencyFormatter((overallAmount + ((overallAmount * hike) / 100)) / sumOfQty)} <br />
               Target {++hike}% {currencyFormatter((overallAmount * hike) / 100)}: {currencyFormatter((overallAmount + ((overallAmount * hike) / 100)) / sumOfQty)} <br />
-            </div>
+            </div>            
+            <button className="btn-nav" 
+            onClick={() => navigate("/simple-stocks")} >
+              Buy
+            </button>       
             <ul>
               {unlinkedBuys.map((buy, index) => {
                 const isExpanded = expandedBuy === buy.id;

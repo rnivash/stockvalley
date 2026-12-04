@@ -1,4 +1,5 @@
 import { CustomSelect, List } from '../components/Navigation';
+import { getActiveSymbol } from '../sessionservice';
 
 export function SimpleStockPage({
   stockForm,
@@ -18,6 +19,14 @@ export function SimpleStockPage({
   formatDate: formatDateFn,
   filteredSymbolSuggestions,
 }) {
+
+
+  let activeSymbol = getActiveSymbol();
+  if(activeSymbol !== null || activeSymbol !== undefined || activeSymbol !== 'ALL'){
+    stockForm.symbol = activeSymbol;
+  }
+  
+
   return (
     <section className="panel">
       <h2>Stock Entries</h2>
