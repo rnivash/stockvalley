@@ -51,7 +51,7 @@ export function IntradayPage({ stockEntries, manualMappings = [] }) {
             return (
               <article className="intraday-card" key={entry.id}>
                 <div className="intraday-trade-head">
-                  <h3>{entry.symbol}</h3>
+                  <span>{entry.symbol}</span>
                   <span className="intraday-trade-details">
                     {quantity} × {currency(buyPrice)}
                   </span>
