@@ -26,15 +26,8 @@ export function IntradayPage({ stockEntries, manualMappings = [] }) {
     <section className="panel intraday-page">
       <div className="intraday-header">
         <div>
-          <span className="intraday-eyebrow">Today’s trades</span>
-          <h2>Intraday</h2>
+          <h2>Today’s trades</h2>
         </div>
-        {todaysBuyEntries.length > 0 && (
-          <span className="intraday-count">
-            {todaysBuyEntries.length}{' '}
-            {todaysBuyEntries.length === 1 ? 'buy' : 'buys'}
-          </span>
-        )}
       </div>
 
       {todaysBuyEntries.length === 0 ? (
