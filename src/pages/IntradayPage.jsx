@@ -20,7 +20,7 @@ export function IntradayPage({ stockEntries, manualMappings = [] }) {
     }, []);
   }, [stockEntries, manualMappings]);
 
-  const profitTargets = [500, 1000, 1500, 2000, 2500];
+  const profitTargets = [500, 1000, 1500, 2000];
 
   return (
     <section className="panel intraday-page">
@@ -47,48 +47,30 @@ export function IntradayPage({ stockEntries, manualMappings = [] }) {
           {todaysBuyEntries.map((entry) => {
             const quantity = toNumber(entry.quantity);
             const buyPrice = toNumber(entry.price);
-            const investment = buyPrice * quantity;
 
             return (
               <article className="intraday-card" key={entry.id}>
                 <div className="intraday-trade-head">
-                  <div>
-                    <span className="intraday-symbol-label">Stock</span>
-                    <h3>{entry.symbol}</h3>
-                  </div>
-                  <span className="intraday-action">Buy</span>
+                  <h3>{entry.symbol}</h3>
+                  <span className="intraday-trade-details">
+                    {quantity} × {currency(buyPrice)}
+                  </span>
                 </div>
 
-                <dl className="intraday-summary">
-                  <div>
-                    <dt>Buy price</dt>
-                    <dd>{currency(buyPrice)}</dd>
-                  </div>
-                  <div>
-                    <dt>Quantity</dt>
-                    <dd>{quantity}</dd>
-                  </div>
-                  <div>
-                    <dt>Investment</dt>
-                    <dd>{currency(investment)}</dd>
-                  </div>
-                </dl>
-
                 <div className="intraday-targets">
-                  <span className="intraday-targets-label">Sell targets</span>
-                  <div className="intraday-target-grid">
+                  <ol className="intraday-target-grid">
                     {profitTargets.map((target) => {
                       const sellPrice =
                         quantity > 0 ? buyPrice + target / quantity : 0;
 
                       return (
-                        <div className="intraday-target" key={target}>
-                          <span>{currency(target)} profit</span>
-                          <strong>{currency(sellPrice)}</strong>
-                        </div>
+                        <li className="intraday-target" key={target}>
+                          <span>{currency(target)}</span>
+                          <span>− Sell at {currency(sellPrice)}</span>
+                        </li>
                       );
                     })}
-                  </div>
+                  </ol>
                 </div>
               </article>
             );
