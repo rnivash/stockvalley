@@ -10,7 +10,8 @@ import {
 } from './utils';
 import { DashboardPage } from './pages/DashboardPage';
 import { DpChargesPage, MoneyPage, StocksPage } from './pages/EntryPages';
-import { DailyPLPage, MonthlyPnlPage } from './pages/PerformancePages';
+import { DailyPLPage } from './pages/PerformancePages';
+import { MonthlyPnlPage } from './pages/MonthlyPnlPage';
 import { SplitViewPage } from './pages/SplitViewPage';
 import { DataYamlPage } from './pages/DataYamlPage';
 import { SymbolMapPage } from './pages/SymbolMapPage';
