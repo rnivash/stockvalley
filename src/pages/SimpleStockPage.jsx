@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { CustomSelect, List } from '../components/Navigation';
 import { getActiveSymbol } from '../sessionservice';
 
@@ -21,11 +22,17 @@ export function SimpleStockPage({
 }) {
 
 
-  let activeSymbol = getActiveSymbol();
-  if(activeSymbol !== null || activeSymbol !== undefined || activeSymbol !== 'ALL'){
-    stockForm.symbol = activeSymbol;
-  }
-  
+  const activeSymbol = getActiveSymbol();
+
+  useEffect(() => {
+    if (!activeSymbol || activeSymbol === 'ALL') return;
+
+    setStockForm((currentForm) =>
+      currentForm.symbol
+        ? currentForm
+        : { ...currentForm, symbol: activeSymbol }
+    );
+  }, [activeSymbol, setStockForm]);
 
   return (
     <section className="panel">
