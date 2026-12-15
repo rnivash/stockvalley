@@ -2,7 +2,8 @@ import { formatMonthLabel } from '../utils';
 
 export function MonthlyPnlPage({
   currency: currencyFormatter,
-  pnlByDate
+  pnlByDate,
+  sortedCashEntries
 }) {
   const monthlyPerformanceRows = {};
 

@@ -738,7 +738,7 @@ export default function App() {
         }
         />        
         <Route path="/monthly-pnl" element={
-          <MonthlyPnlPage currency={currency} pnlByDate={pnlByDate} />
+          <MonthlyPnlPage sortedCashEntries={sortedCashEntries} currency={currency} pnlByDate={pnlByDate} />
         }
         />
         <Route path="/daily-pnl" element={
