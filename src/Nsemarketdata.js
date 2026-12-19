@@ -1,4 +1,5 @@
 const url = import.meta.env.VITE_STOCK_VALLEY_API_URL;
+const stockapienabled = import.meta.env.VITE_STOCK_API_ON;
 
 const QUOTE_API = `${url}/quote`;
 
@@ -7,6 +8,10 @@ export const getLastPrice = async (symbol) => {
 
   if (!normalizedSymbol) {
     throw new Error('Symbol is required');
+  }
+
+  if(stockapienabled == 'false'){
+    return 95;
   }
 
   const response = await fetch(`${QUOTE_API}/${encodeURIComponent(normalizedSymbol)}`, {

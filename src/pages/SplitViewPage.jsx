@@ -180,6 +180,8 @@ export function SplitViewPage({
                 const currentAmount =
                   (buy.quantity * buy.price) + (buy.charges || 0);
 
+                const lineProfit = (buy.quantity*currentPrice) - currentAmount;
+
                 return (
                   <li
                     key={buy.id}
@@ -190,6 +192,8 @@ export function SplitViewPage({
                         {index + 1}.&nbsp;
                         {formatDateFn(buy.date)} - {currencyFormatter(currentAmount / buy.quantity)} X {buy.quantity}
                       </span>
+                      {currentPrice !== null && (<><span className={`metric-badge ${lineProfit >= 0 ? 'net-profit-good' : 'net-profit-bad'}`}>
+                        {currencyFormatter(lineProfit)}</span></>)}
                       <button
                         type="button"
                         className="btn-nav split-view-sell"
