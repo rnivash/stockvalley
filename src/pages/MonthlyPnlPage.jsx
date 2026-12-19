@@ -7,8 +7,11 @@ export function MonthlyPnlPage({
 }) {
   const monthlyPerformanceRows = {};
 
+  let totalprofit = 0;
+
   for (const date in pnlByDate) {
     const month = date.slice(0, 7);
+    totalprofit += pnlByDate[date];
     monthlyPerformanceRows[month] = (monthlyPerformanceRows[month] || 0) + pnlByDate[date];
   }
 
@@ -24,6 +27,10 @@ export function MonthlyPnlPage({
         as net P/L divided by cumulative net funds (carry-forward of monthly
         fund added minus withdrawn).
       </p>
+      <h2>Total: <strong className={totalprofit >= 0 ? 'cell-good' : 'cell-bad'}>
+                    {currencyFormatter(totalprofit)}
+                  </strong></h2>
+      
 
       {monthpnl.length ? (
         <section className="monthly-chart-wrap">
