@@ -1,4 +1,6 @@
-const NSE_QUOTE_API = 'https://www.nseindia.in/api/NextApi/apiClient/GetQuoteApi';
+const url = import.meta.env.VITE_STOCK_VALLEY_API_URL;
+
+const QUOTE_API = `${url}/quote`;
 
 export const getLastPrice = async (symbol) => {
   const normalizedSymbol = String(symbol || '').trim().toUpperCase();
@@ -7,14 +9,7 @@ export const getLastPrice = async (symbol) => {
     throw new Error('Symbol is required');
   }
 
-  const query = new URLSearchParams({
-    functionName: 'getSymbolData',
-    marketType: 'N',
-    series: 'EQ',
-    symbol: normalizedSymbol,
-  });
-
-  const response = await fetch(`${NSE_QUOTE_API}?${query.toString()}`, {
+  const response = await fetch(`${QUOTE_API}/${encodeURIComponent(normalizedSymbol)}`, {
     method: 'GET',
     headers: {
       Accept: 'application/json',
@@ -22,11 +17,11 @@ export const getLastPrice = async (symbol) => {
   });
 
   if (!response.ok) {
-    throw new Error(`NSE market data request failed with status ${response.status}`);
+    throw new Error(`Quote request failed with status ${response.status}`);
   }
 
   const data = await response.json();
-  const lastPrice = data?.equityResponse?.[0]?.orderBook?.lastPrice;
+  const lastPrice = data?.lastPrice;
 
   if (lastPrice === undefined || lastPrice === null) {
     throw new Error(`Last price not found for symbol ${normalizedSymbol}`);
