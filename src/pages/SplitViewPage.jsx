@@ -105,6 +105,7 @@ export function SplitViewPage({
 
   const avgPrice = sumOfQty ? sumOfPrice / sumOfQty : 0;
   const overallAmount = sumOfQty * avgPrice;
+  const sellNowProfit = (sumOfQty * currentPrice) - overallAmount;
   let hike = 4;
 
   return (
@@ -144,7 +145,16 @@ export function SplitViewPage({
               {isLoadingPrice ? 'Loading...' : 'Live'}
             </button>
             {currentPrice !== null && (
+              <>
               <strong> Current price: {currencyFormatter(currentPrice)}</strong>
+
+              &nbsp;If you sell now, what you get{' '}
+              <strong className={`metric-badge ${sellNowProfit >= 0 ? 'net-profit-good' : 'net-profit-bad'}`}>
+                {currencyFormatter(sellNowProfit)}
+              </strong>
+              <br />
+              </>
+
             )}
             {priceError && <span role="alert"> {priceError}</span>}
 
