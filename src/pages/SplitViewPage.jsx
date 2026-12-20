@@ -146,13 +146,13 @@ export function SplitViewPage({
             </button>
             {currentPrice !== null && (
               <>
-              <strong> Current price: {currencyFormatter(currentPrice)}</strong>
+                <strong> Current price: {currencyFormatter(currentPrice)}</strong>
 
-              &nbsp;If you sell now, what you get{' '}
-              <strong className={`metric-badge ${sellNowProfit >= 0 ? 'net-profit-good' : 'net-profit-bad'}`}>
-                {currencyFormatter(sellNowProfit)}
-              </strong>
-              <br />
+                &nbsp;If you sell now, what you get{' '}
+                <strong className={`metric-badge ${sellNowProfit >= 0 ? 'net-profit-good' : 'net-profit-bad'}`}>
+                  {currencyFormatter(sellNowProfit)}
+                </strong>
+                <br />
               </>
 
             )}
@@ -169,18 +169,18 @@ export function SplitViewPage({
               Target {++hike}% {currencyFormatter((overallAmount * hike) / 100)}: {currencyFormatter((overallAmount + ((overallAmount * hike) / 100)) / sumOfQty)} <br />
               Target {++hike}% {currencyFormatter((overallAmount * hike) / 100)}: {currencyFormatter((overallAmount + ((overallAmount * hike) / 100)) / sumOfQty)} <br />
               Target {++hike}% {currencyFormatter((overallAmount * hike) / 100)}: {currencyFormatter((overallAmount + ((overallAmount * hike) / 100)) / sumOfQty)} <br />
-            </div>            
-            <button className="btn-nav" 
-            onClick={() => navigate("/simple-stocks")} >
+            </div>
+            <button className="btn-nav"
+              onClick={() => navigate("/simple-stocks")} >
               Buy
-            </button>       
+            </button>
             <ul>
               {unlinkedBuys.map((buy, index) => {
                 const isExpanded = expandedBuy === buy.id;
                 const currentAmount =
                   (buy.quantity * buy.price) + (buy.charges || 0);
 
-                const lineProfit = (buy.quantity*currentPrice) - currentAmount;
+                const lineProfit = (buy.quantity * currentPrice) - currentAmount;
 
                 return (
                   <li
@@ -193,8 +193,8 @@ export function SplitViewPage({
                         {formatDateFn(buy.date)} {currencyFormatter(currentAmount / buy.quantity)}x{buy.quantity}
                       </span>
                       {currentPrice !== null && (<>
-                      <span className={`${lineProfit >= 0 ? 'cell-good' : 'cell-bad'}`}>
-                        {currencyFormatter(lineProfit >= 0? lineProfit : -1 * lineProfit)}</span></>)}
+                        <span className={`${lineProfit >= 0 ? 'cell-good' : 'cell-bad'}`}>
+                          {currencyFormatter(lineProfit >= 0 ? lineProfit : -1 * lineProfit)}</span></>)}
                       <button
                         type="button"
                         className="btn-nav split-view-sell"

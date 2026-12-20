@@ -10,7 +10,7 @@ export const getLastPrice = async (symbol) => {
     throw new Error('Symbol is required');
   }
 
-  if(stockapienabled == 'false'){
+  if (stockapienabled == 'false') {
     return 95;
   }
 

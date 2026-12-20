@@ -17,7 +17,7 @@ const formatDaysAgo = (value) => {
   return `${diffDays}`;
 };
 
-export function DashboardPage({ 
+export function DashboardPage({
   currency: currencyFormatter,
   stockEntries,
   manualMappings,
@@ -26,7 +26,7 @@ export function DashboardPage({
   dividendtotal,
   fundtotal }) {
 
-  
+
 
   let tax = 0;
 
@@ -47,45 +47,45 @@ export function DashboardPage({
   totalprofit = totalprofit - dpchargetotal;
 
   const symbolBuys = stockEntries.filter((item) => toAction(item.action) === 'buy');
-  
-    const buyAllocated = {};
-  
-    manualMappings.forEach((link) => {
-      if (!buyAllocated[link.buyId])
-        buyAllocated[link.buyId] = 1;
-    });
-  
-    const unlinkedBuys = symbolBuys.filter((b) => {
-      const allocated = buyAllocated[b.id] || 0;
-      return allocated < 1;
-    });
 
-    const openStocks = {};
+  const buyAllocated = {};
 
-     unlinkedBuys.forEach((link) => {
-      if (!openStocks[link.symbol])
-        openStocks[link.symbol] = [link.quantity, (link.price * link.quantity) + (link.charges||0), link.date];
-      else{
-        openStocks[link.symbol][0] += link.quantity;
-        openStocks[link.symbol][1] += ((link.price * link.quantity)+ (link.charges||0));
-        openStocks[link.symbol][2] = openStocks[link.symbol][2] > link.date ? openStocks[link.symbol][2] : link.date;
-      }
-        
-    });
-   
-    // write for loop using openStocks
+  manualMappings.forEach((link) => {
+    if (!buyAllocated[link.buyId])
+      buyAllocated[link.buyId] = 1;
+  });
 
-    let totalopeninvestdamount = 0;
+  const unlinkedBuys = symbolBuys.filter((b) => {
+    const allocated = buyAllocated[b.id] || 0;
+    return allocated < 1;
+  });
 
-    for (const [symbol, [quantity, totalAmount]] of Object.entries(openStocks)) {
-      totalopeninvestdamount += totalAmount;
+  const openStocks = {};
+
+  unlinkedBuys.forEach((link) => {
+    if (!openStocks[link.symbol])
+      openStocks[link.symbol] = [link.quantity, (link.price * link.quantity) + (link.charges || 0), link.date];
+    else {
+      openStocks[link.symbol][0] += link.quantity;
+      openStocks[link.symbol][1] += ((link.price * link.quantity) + (link.charges || 0));
+      openStocks[link.symbol][2] = openStocks[link.symbol][2] > link.date ? openStocks[link.symbol][2] : link.date;
     }
 
-    const NetDeposit = fundtotal[0] - fundtotal[1];
+  });
 
-    const DepositAndProfit = NetDeposit + totalprofit;
+  // write for loop using openStocks
 
-    const prjectedBalnceAmount = DepositAndProfit - totalopeninvestdamount;
+  let totalopeninvestdamount = 0;
+
+  for (const [symbol, [quantity, totalAmount]] of Object.entries(openStocks)) {
+    totalopeninvestdamount += totalAmount;
+  }
+
+  const NetDeposit = fundtotal[0] - fundtotal[1];
+
+  const DepositAndProfit = NetDeposit + totalprofit;
+
+  const prjectedBalnceAmount = DepositAndProfit - totalopeninvestdamount;
 
 
   return (
@@ -103,7 +103,7 @@ export function DashboardPage({
             <span className="metric-badge net-funds">
               Balance {currencyFormatter(NetDeposit)}
             </span>
-            
+
           </div>
         </article>
 
@@ -119,7 +119,7 @@ export function DashboardPage({
             <span className="metric-badge net-profit-good">
               Dividend {currencyFormatter(dividendtotal)}
             </span>
-            <span className={`metric-badge ${grossprofit >= 0 ? 'net-profit-good' : 'net-profit-bad' }`}>
+            <span className={`metric-badge ${grossprofit >= 0 ? 'net-profit-good' : 'net-profit-bad'}`}>
               Gross Profit {currencyFormatter(grossprofit)}
             </span>
             <span className={`metric-badge ${totalprofit >= 0 ? 'net-profit-good' : 'net-profit-bad'}`}>
@@ -127,9 +127,9 @@ export function DashboardPage({
             </span>
           </div>
         </article>
-        
+
         <article className='card good'>
-         <small>Numbers</small>
+          <small>Numbers</small>
           <div className="metric-badges">
             <span className={`metric-badge ${DepositAndProfit >= 0 ? 'balance-good' : 'balance-bad'}`}>
               Own {currencyFormatter(DepositAndProfit)}
@@ -137,7 +137,7 @@ export function DashboardPage({
             <span className={`metric-badge ${totalopeninvestdamount >= 0 ? 'balance-good' : 'balance-bad'}`}>
               Invested {currencyFormatter(totalopeninvestdamount)}
             </span>
-            <span className={`metric-badge ${prjectedBalnceAmount>= 0 ? 'balance-good' : 'balance-bad'}`}>
+            <span className={`metric-badge ${prjectedBalnceAmount >= 0 ? 'balance-good' : 'balance-bad'}`}>
               Trade Balance {currencyFormatter(prjectedBalnceAmount)}
             </span>
           </div>
@@ -145,10 +145,10 @@ export function DashboardPage({
 
         <article className='card good'>
           <small>Today</small>
-          <TodayBooked manualMappings={manualMappings} 
-          stockEntries={stockEntries} 
-          pnlByDate={pnlByDate}
-          currency={currencyFormatter}
+          <TodayBooked manualMappings={manualMappings}
+            stockEntries={stockEntries}
+            pnlByDate={pnlByDate}
+            currency={currencyFormatter}
           ></TodayBooked>
         </article>
       </section>
@@ -160,7 +160,7 @@ export function DashboardPage({
     </>
   );
 }
-export function ActiveTrade({ 
+export function ActiveTrade({
   currency: currencyFormatter,
   openStocks = {}
 }) {
@@ -228,16 +228,16 @@ export function ActiveTrade({
                   </button>
                 </div>
                 {quantity !== null && openAvgPrice !== null && (<>
-                <div className="active-stock-details">
-                  <span>Buy: {currencyFormatter(openAvgPrice)}</span>
-                  <span>Sell: {currencyFormatter(projectedSellPrice)}</span>
-                  <span>Quantity: {quantity}</span>
-                   <p className="stock-age-badge">
-                  {sortBy === 'Price' ? currencyFormatter(totalAmount) : formatDaysAgo(date)}
-                </p>
-                </div>
-                
-               </>)}
+                  <div className="active-stock-details">
+                    <span>Buy: {currencyFormatter(openAvgPrice)}</span>
+                    <span>Sell: {currencyFormatter(projectedSellPrice)}</span>
+                    <span>Quantity: {quantity}</span>
+                    <p className="stock-age-badge">
+                      {sortBy === 'Price' ? currencyFormatter(totalAmount) : formatDaysAgo(date)}
+                    </p>
+                  </div>
+
+                </>)}
               </li>
             );
           })}
@@ -257,13 +257,13 @@ export function TodayBooked({ pnlByDate, currency: currencyFormatter, }) {
 
   return (<>
     <div className="metric-badges">
-      {todaysold !== undefined? (<span className={`metric-badge ${todaysold >= 0 ? 'balance-good' : 'balance-bad'}`}>
+      {todaysold !== undefined ? (<span className={`metric-badge ${todaysold >= 0 ? 'balance-good' : 'balance-bad'}`}>
         {currencyFormatter(todaysold)}
-      </span>):(<></>)}
+      </span>) : (<></>)}
     </div>
     <button className="btn-nav" onClick={() => history("/simple-stocks")} >
       Stocks
-    </button>    
+    </button>
     <button className="btn-nav" onClick={() => history("/monthly-pnl")} >
       Profit
     </button>

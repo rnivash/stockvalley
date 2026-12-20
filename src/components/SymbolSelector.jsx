@@ -5,7 +5,7 @@ export function SymbolSelector({
   symbolSuggestions = [],
   selectedSymbol = 'ALL',
   onSymbolSelect,
-  includeAll = false,  
+  includeAll = false,
   onCollapse,
   onExpand,
 }) {
@@ -20,7 +20,7 @@ export function SymbolSelector({
     .sort();
   const [isExpanded, setIsExpanded] = useState(normalizedSelectedSymbol === 'ALL');
 
-  if(!isExpanded){
+  if (!isExpanded) {
     setActiveSymbol(normalizedSelectedSymbol);
   }
 

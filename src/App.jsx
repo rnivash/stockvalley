@@ -113,8 +113,7 @@ export default function App() {
       () => setStorageError(''),
       (error) => {
         setStorageError(
-          `Could not save data to IndexedDB: ${
-            error instanceof Error ? error.message : 'Unknown error.'
+          `Could not save data to IndexedDB: ${error instanceof Error ? error.message : 'Unknown error.'
           }`
         );
       }
@@ -133,8 +132,7 @@ export default function App() {
       (error) => {
         if (!cancelled) {
           setStorageError(
-            `Could not load data from IndexedDB: ${
-              error instanceof Error ? error.message : 'Unknown error.'
+            `Could not load data from IndexedDB: ${error instanceof Error ? error.message : 'Unknown error.'
             }`
           );
           setIsStorageReady(true);
@@ -736,7 +734,7 @@ export default function App() {
             deleteStockEntry={deleteStockEntry} currency={currency} formatDate={formatDate} filteredSymbolSuggestions={filteredSymbolSuggestions}
           />
         }
-        />        
+        />
         <Route path="/monthly-pnl" element={
           <MonthlyPnlPage sortedCashEntries={sortedCashEntries} currency={currency} pnlByDate={pnlByDate} />
         }

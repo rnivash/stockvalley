@@ -270,7 +270,7 @@ export function SymbolMapPage({
                   <strong className="symbol-label">{effectiveSymbol}</strong>
                 </div>
               </div>
-              <div className="mapping-header-end">                
+              <div className="mapping-header-end">
                 <strong className={totalMappedPL >= 0 ? 'cell-good' : 'cell-bad'}>
                   {currencyFormatter(totalMappedPL)}
                 </strong>
@@ -297,9 +297,8 @@ export function SymbolMapPage({
                       return (
                         <li
                           key={trade.id}
-                          className={`tx-item ${selected ? 'selected' : ''} ${
-                            isInvalidSelection ? 'selected-invalid' : ''
-                          }`}
+                          className={`tx-item ${selected ? 'selected' : ''} ${isInvalidSelection ? 'selected-invalid' : ''
+                            }`}
                           onClick={() => {
                             if (isBuy) {
                               setSelectedBuyId(trade.id);
@@ -328,7 +327,7 @@ export function SymbolMapPage({
 
                             <div className="tx-side-meta">
                               {selected && selectedBuyTx && selectedSellTx ? (
-                                <button type="button" className="inline-link-btn" 
+                                <button type="button" className="inline-link-btn"
                                   onClick={(event) => {
                                     event.stopPropagation();
                                     handleAddLink();
@@ -362,7 +361,7 @@ export function SymbolMapPage({
                       const linkPL = sellValue - buyCost;
 
                       return (
-                         <li key={`${link.buyId}-${link.sellId}`} className="link-item">
+                        <li key={`${link.buyId}-${link.sellId}`} className="link-item">
                           <div className="link-details-wrapper">
                             <div className="link-info">
                               <span className="link-detail">
