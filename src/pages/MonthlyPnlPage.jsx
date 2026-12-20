@@ -24,7 +24,8 @@ export function MonthlyPnlPage({
   const today = new Date();
   for (const iDate = new Date(DepositDetails.at(0).date); iDate <= today; iDate.setDate(iDate.getDate() + 1)) {
     const monthKey = `${iDate.getFullYear()}-${String(iDate.getMonth() + 1).padStart(2, '0')}`;
-    let dayTrans = DepositDetails.filter((entry) => new Date(entry.date).toISOString() === iDate.toISOString());
+    let dayTrans = DepositDetails.filter((entry) => 
+      new Date(entry.date).toDateString() === iDate.toDateString());
 
     if (!InterestCalc[monthKey]) {
       InterestCalc[monthKey] = 0;
@@ -40,7 +41,7 @@ export function MonthlyPnlPage({
         DepositCalc[monthKey].Withdraw += transaction.amount;
       }
     }
-    
+
 
     const dailyInterest = (principal * 6) / (100 * 365);
 
@@ -83,9 +84,9 @@ export function MonthlyPnlPage({
                   </strong>
 
                 </div>
-                <span>Deposit: {currencyFormatter(DepositCalc[item.monthKey]?.Deposit || 0)}, 
+                <span>Deposit: {currencyFormatter(DepositCalc[item.monthKey]?.Deposit || 0)},
                   Withdraw: {currencyFormatter(DepositCalc[item.monthKey]?.Withdraw || 0)}</span>
-                <span>Outstanding: {currencyFormatter(DepositCalc[item.monthKey]?.Outstanding || 0)}, 
+                <span>Outstanding: {currencyFormatter(DepositCalc[item.monthKey]?.Outstanding || 0)},
                   Bank Interest: {currencyFormatter(InterestCalc[item.monthKey] || 0)}</span>
               </article>
             ))}
