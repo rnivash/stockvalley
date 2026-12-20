@@ -190,10 +190,11 @@ export function SplitViewPage({
                     <div className="split-view-row">
                       <span>
                         {index + 1}.&nbsp;
-                        {formatDateFn(buy.date)} - {currencyFormatter(currentAmount / buy.quantity)} X {buy.quantity}
+                        {formatDateFn(buy.date)} {currencyFormatter(currentAmount / buy.quantity)}x{buy.quantity}
                       </span>
-                      {currentPrice !== null && (<><span className={`metric-badge ${lineProfit >= 0 ? 'net-profit-good' : 'net-profit-bad'}`}>
-                        {currencyFormatter(lineProfit)}</span></>)}
+                      {currentPrice !== null && (<>
+                      <span className={`${lineProfit >= 0 ? 'cell-good' : 'cell-bad'}`}>
+                        {currencyFormatter(lineProfit >= 0? lineProfit : -1 * lineProfit)}</span></>)}
                       <button
                         type="button"
                         className="btn-nav split-view-sell"
