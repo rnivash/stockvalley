@@ -1,7 +1,8 @@
-import { Link, useNavigate } from 'react-router-dom';
-import { currency, getDateKey } from '../utils';
+import { useNavigate } from 'react-router-dom';
+import { currency } from '../utils';
 import { toAction, toNumber } from '../utils';
 import { useMemo, useState } from 'react';
+import { TodayBooked } from '../components/TodayBooked';
 
 const formatDaysAgo = (value) => {
   if (!value) return '0';
@@ -145,11 +146,10 @@ export function DashboardPage({
 
         <article className='card good'>
           <small>Today</small>
-          <TodayBooked manualMappings={manualMappings}
-            stockEntries={stockEntries}
+          <TodayBooked
             pnlByDate={pnlByDate}
             currency={currencyFormatter}
-          ></TodayBooked>
+          />
         </article>
       </section>
 
@@ -248,33 +248,4 @@ export function ActiveTrade({
     </section>
   </>);
 
-}
-export function TodayBooked({ pnlByDate, currency: currencyFormatter, }) {
-  const today = getDateKey(new Date());
-  const todaysold = pnlByDate[today];
-
-  const history = useNavigate();
-
-  return (<>
-    <div className="metric-badges">
-      {todaysold !== undefined ? (<span className={`metric-badge ${todaysold >= 0 ? 'balance-good' : 'balance-bad'}`}>
-        {currencyFormatter(todaysold)}
-      </span>) : (<></>)}
-    </div>
-    <button className="btn-nav" onClick={() => history("/simple-stocks")} >
-      Stocks
-    </button>
-    <button className="btn-nav" onClick={() => history("/monthly-pnl")} >
-      Profit
-    </button>
-    <button className="btn-nav" onClick={() => history("/daily-pnl")} >
-      Daily
-    </button>
-    <button className="btn-nav" onClick={() => history("/symbol-map/all")} >
-      Map
-    </button>
-    <button className="btn-nav" onClick={() => history("/intraday")} >
-      Intraday
-    </button>
-  </>);
 }
