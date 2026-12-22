@@ -36,59 +36,85 @@ export function ActiveTrade({
     );
   }, [openStocks, sortBy]);
 
-  const handleOpenStocksSort = (event) => {
-    setSortBy(event.target.value);
-  };
-
   return (
-    <section className="panel">
-      <div style={{ display: 'flex', gap: '12px', alignItems: 'center', marginBottom: '12px' }}>
-        <label>
-          <input
-            type="radio"
-            name="openStocksSort"
-            value="Price"
-            defaultChecked
-            onClick={handleOpenStocksSort}
-          />
-          Price
-        </label>
-        <label>
-          <input
-            type="radio"
-            name="openStocksSort"
-            value="Time"
-            onClick={handleOpenStocksSort}
-          />
-          Time
-        </label>
+    <section className="panel active-trades">
+      <div className="active-trades-header">
+        <div>
+          <small>Portfolio</small>
+          <h2>Active trades</h2>
+        </div>
+        {Object.keys(openStocks).length ? (
+          <span className="active-trades-count">
+            {Object.keys(openStocks).length} {Object.keys(openStocks).length === 1 ? 'stock' : 'stocks'}
+          </span>
+        ) : null}
+      </div>
+      <div className="active-trades-toolbar">
+        <span>Sort by</span>
+        <div className="active-trades-sort" aria-label="Sort active trades">
+          <button
+            type="button"
+            className={sortBy === 'Price' ? 'active' : ''}
+            aria-pressed={sortBy === 'Price'}
+            onClick={() => setSortBy('Price')}
+          >
+            Invested
+          </button>
+          <button
+            type="button"
+            className={sortBy === 'Time' ? 'active' : ''}
+            aria-pressed={sortBy === 'Time'}
+            onClick={() => setSortBy('Time')}
+          >
+            Oldest
+          </button>
+        </div>
       </div>
       {Object.keys(openStocks).length ? (
-        <ul className="allocation-legend">
+        <ul className="allocation-legend active-trades-list">
           {orderedStocks.map(([symbol, [quantity, totalAmount, date]]) => {
             const openAvgPrice = totalAmount / quantity;
             const projectedSellPrice =
               openAvgPrice !== null && typeof openAvgPrice !== 'undefined' && openAvgPrice !== 0
                 ? openAvgPrice * 1.04
                 : null;
+            const gainPercent = projectedSellPrice
+              ? ((projectedSellPrice - openAvgPrice) / openAvgPrice) * 100
+              : 0;
 
             return (
-              <li key={symbol}>
+              <li className="active-trade-row" key={symbol}>
                 <div className="active-stock-symbol">
-                  <button className="plain-btn" onClick={() => history("/split-view/" + symbol)}>
+                  <button
+                    className="active-trade-symbol-btn"
+                    type="button"
+                    onClick={() => history("/split-view/" + symbol)}
+                  >
                     {symbol}
                   </button>
                 </div>
                 {quantity !== null && openAvgPrice !== null && (
                   <div className="active-stock-details">
-                    <span>Buy: {currencyFormatter(openAvgPrice)}</span>
-                    <span>Sell: {currencyFormatter(projectedSellPrice)}</span>
-                    <span>Quantity: {quantity}</span>
-                    <p className="stock-age-badge">
-                      {sortBy === 'Price' ? currencyFormatter(totalAmount) : formatDaysAgo(date)}
-                    </p>
+                    <div className="active-trade-value">
+                      <span>Avg. buy</span>
+                      <strong>{currencyFormatter(openAvgPrice)}</strong>
+                    </div>
+                    <div className="active-trade-value">
+                      <span>Target sell</span>
+                      <strong>{currencyFormatter(projectedSellPrice)}</strong>
+                    </div>
+                    <div className="active-trade-value">
+                      <span>Quantity</span>
+                      <strong>{quantity}</strong>
+                    </div>
                   </div>
                 )}
+                <div className="active-trade-summary">
+                  <strong>{currencyFormatter(totalAmount)}</strong>
+                  <span className="active-trade-age">
+                    {sortBy === 'Time' ? `${formatDaysAgo(date)}d` : `+${gainPercent.toFixed(0)}% target`}
+                  </span>
+                </div>
               </li>
             );
           })}
