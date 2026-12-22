@@ -72,15 +72,21 @@ export function ActiveTrade({
       </div>
       {Object.keys(openStocks).length ? (
         <ul className="allocation-legend active-trades-list">
+          <li className="active-trade-columns" aria-hidden="true">
+            <span>Symbol</span>
+            <div className="active-stock-details">
+              <span>Avg. buy</span>
+              <span>Target</span>
+              <span>Qty</span>
+            </div>
+            <span>Invested</span>
+          </li>
           {orderedStocks.map(([symbol, [quantity, totalAmount, date]]) => {
             const openAvgPrice = totalAmount / quantity;
             const projectedSellPrice =
               openAvgPrice !== null && typeof openAvgPrice !== 'undefined' && openAvgPrice !== 0
                 ? openAvgPrice * 1.04
                 : null;
-            const gainPercent = projectedSellPrice
-              ? ((projectedSellPrice - openAvgPrice) / openAvgPrice) * 100
-              : 0;
 
             return (
               <li className="active-trade-row" key={symbol}>
@@ -95,25 +101,22 @@ export function ActiveTrade({
                 </div>
                 {quantity !== null && openAvgPrice !== null && (
                   <div className="active-stock-details">
-                    <div className="active-trade-value">
-                      <span>Avg. buy</span>
+                    <div className="active-trade-value" role="group" aria-label={`Average buy ${currencyFormatter(openAvgPrice)}`}>
                       <strong>{currencyFormatter(openAvgPrice)}</strong>
                     </div>
-                    <div className="active-trade-value">
-                      <span>Target sell</span>
+                    <div className="active-trade-value" role="group" aria-label={`Target sell ${currencyFormatter(projectedSellPrice)}`}>
                       <strong>{currencyFormatter(projectedSellPrice)}</strong>
                     </div>
-                    <div className="active-trade-value">
-                      <span>Quantity</span>
+                    <div className="active-trade-value" role="group" aria-label={`Quantity ${quantity}`}>
                       <strong>{quantity}</strong>
                     </div>
                   </div>
                 )}
                 <div className="active-trade-summary">
                   <strong>{currencyFormatter(totalAmount)}</strong>
-                  <span className="active-trade-age">
-                    {sortBy === 'Time' ? `${formatDaysAgo(date)}d` : `+${gainPercent.toFixed(0)}% target`}
-                  </span>
+                  {sortBy === 'Time' && (
+                    <span className="active-trade-age">{formatDaysAgo(date)}d</span>
+                  )}
                 </div>
               </li>
             );

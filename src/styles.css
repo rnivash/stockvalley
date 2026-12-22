@@ -799,6 +799,220 @@ textarea {
   line-height: 1;
 }
 
+.active-trades {
+  gap: 0.5rem;
+  padding: 0.75rem;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.active-trades-header,
+.active-trades-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.active-trades-header small {
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.active-trades-header h2 {
+  margin-top: 0.12rem;
+  font-size: 1rem;
+}
+
+.active-trades-count {
+  border-radius: 9999px;
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.active-trades-toolbar {
+  justify-content: flex-start;
+  padding-bottom: 0.15rem;
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.active-trades-sort {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.15rem;
+  border: 1px solid #dbe2ea;
+  border-radius: 0.65rem;
+  background: #f8fafc;
+}
+
+.active-trades-sort button {
+  width: auto;
+  border-radius: 0.45rem;
+  padding: 0.28rem 0.52rem;
+  background: transparent;
+  color: #64748b;
+  font-size: 0.72rem;
+}
+
+.active-trades-sort button.active {
+  background: #0f766e;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(15, 118, 110, 0.2);
+}
+
+.active-trades-list {
+  gap: 0.35rem;
+  max-height: 24rem;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  padding-right: 0.15rem;
+}
+
+.active-trade-columns {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  grid-template-columns: minmax(7rem, 1fr) minmax(12rem, 2.4fr) minmax(7.25rem, 0.9fr) !important;
+  gap: 0.5rem !important;
+  padding: 0.25rem 0.5rem !important;
+  background: #fff;
+  color: #64748b;
+  font-size: 0.62rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.active-trade-columns .active-stock-details {
+  gap: 0.25rem 0.5rem;
+}
+
+.active-trade-row {
+  grid-template-columns: minmax(7rem, 1fr) minmax(12rem, 2.4fr) minmax(7.25rem, 0.9fr) !important;
+  gap: 0.5rem !important;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.65rem;
+  background: #f8fafc;
+  padding: 0.42rem 0.5rem !important;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.active-trade-row:hover {
+  border-color: #a7c7c3;
+  box-shadow: 0 6px 16px rgba(15, 118, 110, 0.08);
+  transform: translateY(-1px);
+}
+
+.active-trade-symbol-btn {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #0f172a;
+  padding: 0.42rem 0.35rem;
+  font-size: 0.84rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.active-trade-symbol-btn:hover {
+  border-color: #0f766e;
+  background: #effcf9;
+  color: #0f766e;
+}
+
+.active-stock-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem 0.5rem;
+}
+
+.active-trade-value {
+  min-width: 0;
+}
+
+.active-trade-value strong {
+  color: #1e293b;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.active-trade-summary {
+  display: grid;
+  justify-items: end;
+  gap: 0.12rem;
+  text-align: right;
+}
+
+.active-trade-summary > strong {
+  color: #b91c1c;
+  font-size: 0.82rem;
+}
+
+.active-trade-age {
+  border-radius: 9999px;
+  background: #fef2f2;
+  color: #b91c1c;
+  padding: 0.16rem 0.38rem;
+  font-size: 0.62rem;
+  font-weight: 800;
+}
+
+@media (max-width: 640px) {
+  .active-trades {
+    padding: 0.65rem;
+  }
+
+  .active-trade-row {
+    grid-template-columns: minmax(6.25rem, 1fr) minmax(0, 2fr) !important;
+    gap: 0.35rem !important;
+    padding: 0.35rem !important;
+  }
+
+  .active-trade-columns {
+    grid-template-columns: minmax(6.25rem, 1fr) minmax(0, 2fr) !important;
+    gap: 0.35rem !important;
+    padding: 0.2rem 0.35rem !important;
+  }
+
+  .active-trade-columns > span:last-child {
+    display: none;
+  }
+
+  .active-trade-summary {
+    grid-column: 2;
+    grid-auto-flow: column;
+    justify-content: space-between;
+    justify-items: start;
+    align-items: center;
+    text-align: left;
+  }
+
+  .active-stock-details {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.15rem 0.35rem;
+  }
+
+  .active-trade-columns .active-stock-details {
+    font-size: 0.55rem;
+  }
+
+  .active-trade-value strong {
+    font-size: 0.7rem;
+  }
+
+  .active-trades-list {
+    max-height: 55vh;
+  }
+}
+
 .cell-good {
   color: #16a34a;
   font-weight: 700;
