@@ -884,7 +884,7 @@ textarea {
   padding: 0.25rem 0.5rem !important;
   background: #fff;
   color: #64748b;
-  font-size: 0.62rem;
+  font-size: 0.85rem;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -953,7 +953,7 @@ textarea {
 
 .active-trade-summary > strong {
   color: #b91c1c;
-  font-size: 0.82rem;
+  font-size: 0.85rem;
 }
 
 .active-trade-age {
@@ -1001,11 +1001,11 @@ textarea {
   }
 
   .active-trade-columns .active-stock-details {
-    font-size: 0.55rem;
+    font-size: 0.85rem;
   }
 
   .active-trade-value strong {
-    font-size: 0.7rem;
+    font-size: 0.85rem;
   }
 
   .active-trades-list {
